@@ -17,7 +17,7 @@ The repository contains three main programs:
 
 1. **`derfig.cpp`** (The first script)
    * Calculates missing attributes of a shape (like finding the side or height given the area or diagonal).
-   * Supports triangles, rectangles, and squares.
+   * Supports triangles, rectangles, squares and rhombus.
 
 2. **`aree.cpp`** (The second script)
    * A direct area calculator for various geometric shapes.
