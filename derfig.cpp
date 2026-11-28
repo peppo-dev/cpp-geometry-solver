@@ -166,6 +166,81 @@ int main()
             }
         }
     }
-    
-    return 0;
+else if (shape_name == "rhombus")
+{
+    cout << "Which value is missing? (side/diagonal)" << endl;
+    string missing_data_rhombus;
+    cin >> missing_data_rhombus;
+
+    if (missing_data_rhombus == "side")
+    {
+        string method;
+        cout << "Which data do you want to use? (diagonals/areaheight,perimeter)" << endl;
+        cin >> method;                       
+
+        if (method == "diagonals")
+        {
+            float minor_diagonal, major_diagonal;
+            cout << "Enter the minor diagonal:" << endl;
+            cin >> minor_diagonal;
+            cout << "Enter the major diagonal:" << endl;
+            cin >> major_diagonal;
+            float result = sqrt(pow(major_diagonal / 2, 2) + pow(minor_diagonal / 2, 2));
+            cout << "The side measures: " << result << endl;
+        }
+        else if (method == "areaheight")     
+        {
+            float area, height;
+            cout << "Enter the area:" << endl;
+            cin >> area;
+            cout << "Enter the height:" << endl;
+            cin >> height;
+            cout << "The side measures: " << area / height << endl;
+        }
+        else if (method == "perimeter")
+        {
+            float perimeter;
+            cout << "Enter the perimeter:" << endl;
+            cin >> perimeter;
+            cout << "The side measures: " << perimeter / 4 << endl;
+        }
+        else
+        {
+            cout << "Invalid input" << endl;
+        }
+    }
+    else if (missing_data_rhombus == "diagonal")   
+    {
+        string request;
+        cout << "Do you have the area? (y/n):" << endl;
+        cin >> request;
+
+        if (request == "y")
+        {
+            float area, known_diagonal;
+            cout << "Enter the known diagonal:" << endl;
+            cin >> known_diagonal;
+            cout << "Enter the area:" << endl;
+            cin >> area;
+            cout << "The other diagonal measures: " << (2 * area) / known_diagonal << endl;
+        }
+        else if (request == "n")
+        {
+            float side, known_diagonal;
+            cout << "Enter the known diagonal:" << endl;
+            cin >> known_diagonal;
+            cout << "Enter the side:" << endl;
+            cin >> side;
+            float result = 2 * sqrt(pow(side, 2) - pow(known_diagonal / 2, 2));  
+            cout << "The other diagonal measures: " << result << endl;
+        }
+        else
+        {
+            cout << "Invalid input" << endl;
+        }
+    }
+    else
+    {
+        cout << "Invalid input" << endl;
+    }
 }
